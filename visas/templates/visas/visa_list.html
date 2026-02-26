@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Global Visa Assistance - Travel Agency{% endblock %}
+
+{% block content %}
+<div class="text-center py-12 bg-blue-50 rounded-lg mb-10">
+    <h1 class="text-4xl font-bold text-gray-800 mb-4">Global Visa Assistance</h1>
+    <p class="text-xl text-gray-600">We specialize in providing hassle-free visa assistance to over 60 countries.</p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+    {% for country in countries %}
+        <div class="border rounded-lg shadow-md p-6 bg-white text-center hover:shadow-xl transition duration-300">
+            
+            {% if country.flag_image %}
+                <img src="{{ country.flag_image.url }}" alt="{{ country.name }}" class="w-32 h-32 mx-auto rounded-full object-cover mb-4 shadow-sm border">
+            {% endif %}
+            
+            <h2 class="text-2xl font-bold text-gray-800 mb-4 uppercase">{{ country.name }} VISA</h2>
+            
+            <div class="text-left mb-6 space-y-3">
+                {% for visa in country.visas.all %}
+                    <div class="bg-gray-50 p-3 rounded border">
+                        <p class="font-bold text-blue-800">{{ visa.title }}</p>
+                        <p class="text-sm text-gray-600">Time: {{ visa.processing_time }}</p>
+                        <p class="font-bold text-green-600">AED {{ visa.price }}</p>
+                    </div>
+                {% empty %}
+                    <p class="text-sm text-gray-500">Contact us for visa options.</p>
+                {% endfor %}
+            </div>
+
+            <button class="bg-teal-600 hover:bg-teal-700 text-white font-bold py-2 px-6 rounded w-full transition duration-300">
+                Apply Now
+            </button>
+        </div>
+    {% empty %}
+        <p class="text-gray-500 col-span-4 text-center">We are currently updating our visa list. Please check back soon.</p>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block title %}Holidays - Horizon Global Travels{% endblock %}
+
+{% block content %}
+<div class="bg-[#008080] py-16 px-6 text-center text-white">
+    <h1 class="text-4xl md:text-5xl font-black uppercase tracking-tighter">Discover Your Next Holiday</h1>
+    <p class="mt-4 text-teal-50 font-medium max-w-2xl mx-auto">Explore our curated selection of premium tour packages across the globe.</p>
+</div>
+
+<div class="max-w-7xl mx-auto px-6 py-12 flex flex-col lg:flex-row gap-10">
+    
+    <div class="w-full lg:w-1/4">
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 sticky top-28">
+            
+            <div class="mb-8 relative">
+                <i class="fas fa-search absolute left-4 top-3.5 text-gray-400"></i>
+                <input type="text" placeholder="Search destinations..." class="w-full pl-10 pr-4 py-3 rounded-md border border-gray-200 focus:outline-none focus:border-[#008080] focus:ring-1 focus:ring-[#008080] text-sm">
+            </div>
+
+            <div class="mb-8">
+                <h4 class="font-bold text-gray-800 uppercase tracking-widest text-sm mb-4 border-b pb-2">Continents</h4>
+                <div class="space-y-3">
+                    <label class="flex items-center text-sm text-gray-600 cursor-pointer hover:text-[#008080]"><input type="checkbox" class="mr-3 rounded text-[#008080] focus:ring-[#008080]"> Africa</label>
+                    <label class="flex items-center text-sm text-gray-600 cursor-pointer hover:text-[#008080]"><input type="checkbox" class="mr-3 rounded text-[#008080] focus:ring-[#008080]"> Asia</label>
+                    <label class="flex items-center text-sm text-gray-600 cursor-pointer hover:text-[#008080]"><input type="checkbox" class="mr-3 rounded text-[#008080] focus:ring-[#008080]"> Europe</label>
+                    <label class="flex items-center text-sm text-gray-600 cursor-pointer hover:text-[#008080]"><input type="checkbox" class="mr-3 rounded text-[#008080] focus:ring-[#008080]"> Middle East</label>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-gray-800 uppercase tracking-widest text-sm mb-4 border-b pb-2">Price Range</h4>
+                <p class="text-xs text-gray-500 font-bold mb-3">AED 100 - AED 15,000+</p>
+                <input type="range" min="100" max="15000" class="w-full accent-[#008080]">
+                <button class="w-full mt-6 bg-[#008080] text-white font-bold py-2 rounded text-sm uppercase tracking-widest hover:bg-gray-900 transition">Apply Filters</button>
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="w-full lg:w-3/4">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-black text-gray-800">Our Packages</h2>
+            <span class="text-sm font-bold text-gray-500 bg-gray-100 px-3 py-1 rounded-full">Showing {{ tours|length }} Results</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+            {% for tour in tours %}
+            <a href="{% url 'tour_detail' tour.pk %}" class="bg-white border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 relative group rounded-md overflow-hidden flex flex-col h-full cursor-pointer">
+                
+                <div class="absolute top-3 left-0 z-20 space-y-1">
+                    <div class="bg-yellow-500 text-gray-900 text-[11px] font-extrabold px-3 py-1 flex items-center uppercase shadow-sm">
+                        <i class="far fa-clock mr-2"></i> {{ tour.nights }} Nights / {{ tour.days }} Days
+                    </div>
+                </div>
+                
+                <div class="relative h-56 overflow-hidden bg-gray-100">
+                    {% if tour.cover_image %}
+                        <img src="{{ tour.cover_image.url }}" alt="{{ tour.title }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    {% else %}
+                        <div class="w-full h-full flex items-center justify-center text-gray-400"><i class="fas fa-image text-3xl"></i></div>
+                    {% endif %}
+                </div>
+                
+                <div class="p-5 flex-grow border-b border-gray-50">
+                    <h3 class="text-[17px] font-extrabold text-gray-900 mb-3 group-hover:text-[#008080] transition-colors leading-snug">
+                        {{ tour.title }}
+                    </h3>
+                    <p class="text-sm text-gray-500 font-bold flex items-center uppercase tracking-wider text-[11px]">
+                        <i class="fas fa-map-marker-alt text-[#008080] mr-2"></i> {{ tour.destination.name|default:"Global" }}
+                    </p>
+                </div>
+                
+                <div class="p-5 flex justify-between items-end bg-gray-50/50 group-hover:bg-teal-50/30 transition-colors">
+                    <div>
+                        <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest leading-none mb-1.5">Starting From</p>
+                        <span class="text-[18px] font-black text-[#008080] leading-none">AED {{ tour.discounted_price|default:tour.original_price|default:"0.00" }}</span>
+                    </div>
+                    <div class="bg-[#008080] text-white text-[12px] font-bold px-6 py-2.5 rounded-sm shadow-md group-hover:bg-gray-900 group-hover:-translate-y-0.5 transition-all uppercase">
+                        Book Now
+                    </div>
+                </div>
+            </a>
+            {% empty %}
+            <div class="col-span-full py-16 text-center bg-gray-50 border border-dashed border-gray-300 rounded-xl">
+                <i class="fas fa-suitcase-rolling text-5xl mb-4 text-gray-300"></i>
+                <p class="text-gray-500 font-bold uppercase tracking-widest">No tours available matching your criteria.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

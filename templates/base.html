@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Horizon Global Travels{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 flex flex-col min-h-screen">
+
+    <div class="bg-[#008080] text-white text-xs md:text-sm py-2 px-6 flex flex-col md:flex-row justify-between items-center">
+        <div class="flex items-center space-x-4 mb-2 md:mb-0">
+            <span class="font-bold tracking-wider">FOLLOW US:</span>
+            <div class="flex space-x-3">
+                <a href="#" class="hover:text-gray-300 transition"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="hover:text-gray-300 transition"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-gray-300 transition"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <div class="hidden md:block border-l border-teal-600 h-4 mx-2"></div>
+            <span><i class="fas fa-phone-alt mr-2"></i>+971 54 354 9443</span>
+        </div>
+        
+        <div class="flex items-center space-x-6 font-bold uppercase tracking-wide">
+            <a href="{% url 'about' %}" class="hover:text-gray-300 transition">About Us</a>
+            <a href="{% url 'contact' %}" class="hover:text-gray-300 transition">Contact Us</a>
+        </div>
+    </div>
+
+    <nav class="bg-white shadow-md px-6 flex justify-between items-center sticky top-0 z-50">
+        <div class="flex items-center py-4">
+            <a href="/">
+                <h2 class="text-3xl font-extrabold text-[#008080] tracking-tighter">
+                    Horizon<br>
+                    <span class="text-[10px] text-gray-500 font-medium uppercase tracking-[0.2em] block -mt-1">
+                        Global Travels
+                    </span>
+                </h2>
+            </a>
+        </div>
+
+        <div class="hidden md:flex space-x-5 text-gray-800 font-bold text-xs uppercase tracking-wide items-center h-full">
+            
+            <a href="/" class="hover:text-[#008080] transition flex items-center py-6">
+                <i class="fas fa-home mr-1.5 text-[#008080]"></i> Home
+            </a>
+            
+            <a href="/tours/" class="hover:text-[#008080] transition flex items-center cursor-pointer">
+    <i class="fas fa-plane mr-1.5 text-[#008080]"></i> Holidays
+</a>
+
+<a href="{% url 'visa_list' %}" class="hover:text-[#008080] transition flex items-center cursor-pointer">
+    <i class="fas fa-passport mr-1.5 text-[#008080]"></i> Visas
+</a>
+
+            <a href="{% url 'staycations' %}" class="hover:text-[#008080] transition flex items-center py-6">
+                <i class="fas fa-hotel mr-1.5 text-[#008080]"></i> Staycations
+            </a> 
+
+            <div class="relative group py-6">
+                <a href="{% url 'cruise_packages' %}" class="hover:text-[#008080] transition flex items-center cursor-pointer">
+                    <i class="fas fa-ship mr-1.5 text-[#008080]"></i> Cruise <i class="fas fa-chevron-down text-[9px] ml-1.5 transition-transform duration-300 group-hover:rotate-180"></i>
+                </a>
+                
+                <div class="absolute top-full left-0 w-52 bg-white shadow-2xl border-t-2 border-[#008080] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 transform translate-y-2 group-hover:translate-y-0">
+                    <a href="{% url 'cruise_packages' %}" class="block px-4 py-3 text-xs text-gray-700 hover:bg-gray-50 hover:text-[#008080] border-b border-gray-100 font-bold">Cruise Packages</a>
+                    <a href="{% url 'cruise_land_packages' %}" class="block px-4 py-3 text-xs text-gray-700 hover:bg-gray-50 hover:text-[#008080] border-b border-gray-100 font-bold">Cruise + Land Packages</a>
+                    <a href="{% url 'aroya_cruise' %}" class="block px-4 py-3 text-xs text-gray-700 hover:bg-gray-50 hover:text-[#008080] font-bold">AROYA Cruise Packages</a>
+                </div>
+            </div>
+
+            <div class="relative group">
+                <a href="{% url 'special_tours_list' %}" class="text-gray-800 hover:text-[#008080] font-bold text-sm uppercase transition flex items-center py-6">
+                    <i class="fas fa-star text-[#008080] mr-1"></i> Special Tours
+                    <i class="fas fa-chevron-down ml-1 text-[10px] text-gray-400"></i>
+                </a>
+
+                <div class="absolute left-0 top-full w-64 bg-white shadow-xl rounded-b-lg border-t-2 border-[#008080] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 transform translate-y-2 group-hover:translate-y-0">
+                    <ul class="py-2">
+                        <li>
+                            <a href="{% url 'special_tours_list' %}" class="block px-5 py-3 text-sm font-bold text-[#008080] hover:bg-teal-50 transition border-b border-gray-100">
+                                View All Special Tours
+                            </a>
+                        </li>
+                        
+                       {% for category in dropdown_categories %}
+<li>
+    <a href="{% url 'special_tours_by_category' category.slug %}" class="block px-5 py-3 text-sm font-medium text-gray-700 hover:bg-teal-50 hover:text-[#008080] transition border-b border-gray-50">
+        {{ category.name }}
+    </a>
+</li>
+{% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+            <a href="{% url 'activity_list' %}" class="hover:text-[#008080] transition flex items-center py-6">
+                <i class="fas fa-ticket-alt mr-1.5 text-[#008080]"></i> Attractions
+            </a>
+
+            {% if request.user.is_authenticated and request.user.is_staff %}
+                <div class="border-l-2 border-gray-300 h-5 mx-1 hidden md:block"></div>
+                
+                <a href="{% url 'dashboard_home' %}" class="bg-gray-900 hover:bg-black text-white px-3 py-1.5 rounded-sm font-bold transition flex items-center shadow-md text-[11px]">
+                    <i class="fas fa-tachometer-alt mr-1.5 text-teal-400"></i> Dashboard
+                </a>
+                
+                <a href="{% url 'dashboard_logout' %}" class="text-red-500 hover:text-red-700 font-bold ml-1 text-[11px] uppercase tracking-wide">
+                    Logout
+                </a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <main class="flex-grow w-full">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="bg-[#008080] text-white pt-12 mt-auto font-sans">
+        <div class="max-w-7xl mx-auto px-6 pb-10 border-b border-teal-600 mb-10">
+            <div class="flex flex-col md:flex-row items-end gap-6">
+                <div class="w-full md:w-2/5">
+                    <label class="block text-sm font-bold mb-2">Name*</label>
+                    <input type="text" class="w-full px-4 py-3 text-gray-900 rounded-sm focus:outline-none focus:ring-2 focus:ring-yellow-400" placeholder="Your full name">
+                </div>
+                <div class="w-full md:w-2/5">
+                    <label class="block text-sm font-bold mb-2">Email*</label>
+                    <input type="email" class="w-full px-4 py-3 text-gray-900 rounded-sm focus:outline-none focus:ring-2 focus:ring-yellow-400" placeholder="Your email address">
+                </div>
+                <div class="w-full md:w-1/5">
+                    <button class="w-full bg-[#a3e635] hover:bg-[#84cc16] text-gray-900 font-bold py-3 px-4 rounded-sm transition shadow-md">
+                        Subscribe
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 text-sm">
+            
+            <div>
+                <h4 class="font-bold text-lg mb-6 uppercase tracking-wider">Get In Touch</h4>
+                
+                <div class="mb-6">
+                    <p class="font-bold mb-2">Horizon Global Travels LLC (Head Office)</p>
+                    <p class="text-teal-100 leading-relaxed">
+                        Office #112, Business Park Building,<br>
+                        Port Saeed - Road<br>
+                        Deira - Dubai, United Arab Emirates<br>
+                        <a href="tel:+971543549443" class="hover:text-white font-bold mt-1 block">+971 54 354 9443</a>
+                    </p>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-lg mb-6 uppercase tracking-wider">Company</h4>
+                <ul class="space-y-3 text-teal-100">
+                    <li><a href="{% url 'about' %}" class="hover:text-white hover:underline transition">About Us</a></li>
+                    <li><a href="#" class="hover:text-white hover:underline transition">Blog</a></li>
+                    <li><a href="#" class="hover:text-white hover:underline transition">Delivery Policy - UAE Tourist</a></li>
+                    <li><a href="#" class="hover:text-white hover:underline transition">Refund Policy</a></li>
+                    <li><a href="#" class="hover:text-white hover:underline transition">Terms and Conditions</a></li>
+                    <li><a href="#" class="hover:text-white hover:underline transition">Travel Insurance</a></li>
+                    <li><a href="{% url 'contact' %}" class="hover:text-white hover:underline transition">Contact</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-lg mb-6 uppercase tracking-wider">Visa</h4>
+                <ul class="space-y-3 text-teal-100">
+                    <li><a href="#" class="hover:text-white hover:underline transition">Schengen Visa</a></li>
+                    <li><a href="#" class="hover:text-white hover:underline transition">UK Visa</a></li>
+                    <li><a href="#" class="hover:text-white hover:underline transition">US Visa</a></li>
+                    <li><a href="#" class="hover:text-white hover:underline transition">Canada Visa</a></li>
+                    <li><a href="#" class="hover:text-white hover:underline transition">Saudi Visa</a></li>
+                    <li><a href="#" class="hover:text-white hover:underline transition">Dubai Visa</a></li>
+                    <li><a href="#" class="hover:text-white hover:underline transition">Singapore Visa</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-lg mb-6 uppercase tracking-wider">Packages</h4>
+                <ul class="space-y-3 text-teal-100">
+                    <li><a href="#" class="hover:text-white hover:underline transition">Turkey Tour Packages</a></li>
+                    <li><a href="#" class="hover:text-white hover:underline transition">Maldives Tour Packages</a></li>
+                    <li><a href="#" class="hover:text-white hover:underline transition">Thailand Tour Packages</a></li>
+                    <li><a href="#" class="hover:text-white hover:underline transition">Switzerland Tour Packages</a></li>
+                    <li><a href="#" class="hover:text-white hover:underline transition">Bali Tour Packages</a></li>
+                    <li><a href="#" class="hover:text-white hover:underline transition">Singapore Tour Packages</a></li>
+                    <li><a href="#" class="hover:text-white hover:underline transition">Egypt Tour Packages</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="bg-gray-900 py-4 text-center text-gray-400 text-xs tracking-wider">
+            <p>&copy; 2026 Horizon Global Travels LLC. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/1234567890" target="_blank" class="fixed bottom-8 right-8 bg-[#25D366] text-white rounded-full py-3 px-6 flex items-center shadow-lg hover:bg-green-600 hover:-translate-y-1 transition-all duration-300 z-50 font-bold">
+        <i class="fab fa-whatsapp text-2xl mr-2"></i> WhatsApp Us
+    </a>
+
+</body>
+</html>

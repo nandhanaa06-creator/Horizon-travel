@@ -1,0 +1,213 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block dashboard_content %}
+
+<div class="mb-6">
+    <a href="{% url 'dashboard_home' %}" class="inline-flex items-center text-gray-400 hover:text-[#008080] font-bold text-[11px] uppercase tracking-widest transition-colors mb-4 group">
+        <i class="fas fa-chevron-left mr-2 group-hover:-translate-x-1 transition-transform"></i> Back to Dashboard
+    </a>
+</div>
+
+<div class="mb-8 flex flex-col md:flex-row justify-between items-start md:items-center px-2 gap-4">
+    <div>
+        <h2 class="text-xl font-black text-gray-800 flex items-center uppercase tracking-tight">
+            <i class="fas fa-ship text-[#008080] mr-3"></i> Manage Cruises
+        </h2>
+        <p class="text-[11px] text-gray-500 font-bold mt-1 uppercase tracking-widest">Organize and monitor your ocean voyages, hybrid packages, and AROYA fleet</p>
+    </div>
+</div>
+
+<div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden mb-12">
+    <div class="p-5 border-b border-gray-50 bg-gray-50/50 flex justify-between items-center">
+        <h3 class="font-black text-gray-800 uppercase tracking-widest text-xs flex items-center">
+            <i class="fas fa-anchor text-[#008080] mr-2"></i> Standard Cruise Destinations
+        </h3>
+        <a href="{% url 'add_specific_cruise' 'standard' %}" class="bg-[#008080] hover:bg-gray-900 text-white font-bold py-2 px-4 rounded text-[11px] uppercase tracking-widest transition-colors shadow-sm flex items-center">
+            <i class="fas fa-plus mr-2"></i> Add Destination
+        </a>
+    </div>
+    
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-gray-50 text-gray-400 text-[10px] uppercase tracking-widest border-b border-gray-100">
+                    <th class="p-4 font-bold w-24">Preview</th>
+                    <th class="p-4 font-bold">Package Title</th>
+                    <th class="p-4 font-bold text-center">Price (AED)</th>
+                    <th class="p-4 font-bold text-center">Duration</th>
+                    <th class="p-4 font-bold text-right pr-6">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="text-sm divide-y divide-gray-50">
+                {% for cruise in standard_cruises %}
+                <tr class="hover:bg-teal-50/20 transition group">
+                    <td class="p-4">
+                        <div class="w-16 h-12 rounded overflow-hidden bg-gray-200 shadow-sm border border-gray-100">
+                            {% if cruise.cover_image %}
+                                <img src="{{ cruise.cover_image.url }}" class="w-full h-full object-cover" alt="Cover">
+                            {% else %}
+                                <div class="w-full h-full flex items-center justify-center text-gray-400 text-xs font-bold">No Img</div>
+                            {% endif %}
+                        </div>
+                    </td>
+                    <td class="p-4">
+                        <p class="font-bold text-gray-800 text-[15px]">{{ cruise.title }}</p>
+                    </td>
+                    <td class="p-4 text-center">
+                        <span class="font-black text-[#008080] text-[15px]">{{ cruise.discounted_price|default:cruise.original_price|default:"0.00" }}</span>
+                    </td>
+                    <td class="p-4 text-center">
+                        <span class="text-gray-600 font-bold bg-gray-100 px-3 py-1 rounded-full text-[11px] tracking-wider">
+                            {{ cruise.nights }}N / {{ cruise.days }}D
+                        </span>
+                    </td>
+                    <td class="p-4 text-right space-x-3 pr-6 whitespace-nowrap">
+                        <a href="{% url 'edit_tour' cruise.pk %}" class="text-blue-500 hover:text-blue-700 font-bold text-[11px] uppercase tracking-wider transition-colors"><i class="fas fa-edit mr-1"></i> Edit</a>
+                        <span class="text-gray-300">|</span>
+                        <a href="{% url 'delete_tour' cruise.pk %}" class="text-red-500 hover:text-red-700 font-bold text-[11px] uppercase tracking-wider transition-colors"><i class="fas fa-trash mr-1"></i> Delete</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="p-16 text-center text-gray-500 bg-gray-50">
+                        <i class="fas fa-ship text-5xl mb-4 text-gray-300 block"></i>
+                        <p class="font-bold uppercase tracking-widest text-sm text-gray-400">No standard cruises found.</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<hr class="mb-12 border-gray-100 border-2 rounded-full mx-4">
+
+<div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden mb-12">
+    <div class="p-5 border-b border-teal-100 bg-teal-50/50 flex justify-between items-center">
+        <h3 class="font-black text-[#008080] uppercase tracking-widest text-xs flex items-center">
+            <i class="fas fa-map-marked-alt text-[#008080] mr-2"></i> Cruise + Land Packages
+        </h3>
+        <a href="{% url 'add_specific_cruise' 'land' %}" class="bg-[#008080] hover:bg-gray-900 text-white font-bold py-2 px-4 rounded text-[11px] uppercase tracking-widest transition-colors shadow-sm flex items-center">
+            <i class="fas fa-plus mr-2"></i> Add Hybrid Package
+        </a>
+    </div>
+    
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-gray-50 text-gray-400 text-[10px] uppercase tracking-widest border-b border-gray-100">
+                    <th class="p-4 font-bold w-24">Preview</th>
+                    <th class="p-4 font-bold">Package Title</th>
+                    <th class="p-4 font-bold text-center">Price (AED)</th>
+                    <th class="p-4 font-bold text-center">Duration</th>
+                    <th class="p-4 font-bold text-right pr-6">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="text-sm divide-y divide-gray-50">
+                {% for cruise in land_cruises %}
+                <tr class="hover:bg-teal-50/20 transition group">
+                    <td class="p-4">
+                        <div class="w-16 h-12 rounded overflow-hidden bg-gray-200 shadow-sm border border-gray-100">
+                            {% if cruise.cover_image %}
+                                <img src="{{ cruise.cover_image.url }}" class="w-full h-full object-cover" alt="Cover">
+                            {% else %}
+                                <div class="w-full h-full flex items-center justify-center text-gray-400 text-xs font-bold">No Img</div>
+                            {% endif %}
+                        </div>
+                    </td>
+                    <td class="p-4">
+                        <p class="font-bold text-gray-800 text-[15px]">{{ cruise.title }}</p>
+                    </td>
+                    <td class="p-4 text-center">
+                        <span class="font-black text-[#008080] text-[15px]">{{ cruise.discounted_price|default:cruise.original_price|default:"0.00" }}</span>
+                    </td>
+                    <td class="p-4 text-center">
+                        <span class="text-gray-600 font-bold bg-gray-100 px-3 py-1 rounded-full text-[11px] tracking-wider">
+                            {{ cruise.nights }}N / {{ cruise.days }}D
+                        </span>
+                    </td>
+                    <td class="p-4 text-right space-x-3 pr-6 whitespace-nowrap">
+                        <a href="{% url 'edit_tour' cruise.pk %}" class="text-blue-500 hover:text-blue-700 font-bold text-[11px] uppercase tracking-wider transition-colors"><i class="fas fa-edit mr-1"></i> Edit</a>
+                        <span class="text-gray-300">|</span>
+                        <a href="{% url 'delete_tour' cruise.pk %}" class="text-red-500 hover:text-red-700 font-bold text-[11px] uppercase tracking-wider transition-colors"><i class="fas fa-trash mr-1"></i> Delete</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="p-16 text-center text-gray-500 bg-gray-50">
+                        <i class="fas fa-route text-5xl mb-4 text-gray-300 block"></i>
+                        <p class="font-bold uppercase tracking-widest text-sm text-gray-400">No hybrid packages found.</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<hr class="mb-12 border-gray-100 border-2 rounded-full mx-4">
+
+<div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden mb-10">
+    <div class="p-5 border-b border-gray-800 bg-gray-900 flex justify-between items-center">
+        <h3 class="font-black text-white uppercase tracking-widest text-xs flex items-center">
+            <i class="fas fa-star text-yellow-500 mr-2"></i> AROYA Cruise Packages
+        </h3>
+        <a href="{% url 'add_specific_cruise' 'aroya' %}" class="bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-black py-2 px-4 rounded text-[11px] uppercase tracking-widest transition-colors shadow-sm flex items-center">
+            <i class="fas fa-plus mr-2"></i> Add AROYA Cruise
+        </a>
+    </div>
+    
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-gray-800 text-gray-400 text-[10px] uppercase tracking-widest">
+                    <th class="p-4 font-bold w-24">Preview</th>
+                    <th class="p-4 font-bold text-white">Package Title</th>
+                    <th class="p-4 font-bold text-center text-white">Price (AED)</th>
+                    <th class="p-4 font-bold text-center text-white">Duration</th>
+                    <th class="p-4 font-bold text-right pr-6 text-white">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="text-sm divide-y divide-gray-100">
+                {% for cruise in aroya_cruises %}
+                <tr class="hover:bg-gray-50 transition group">
+                    <td class="p-4">
+                        <div class="w-16 h-12 rounded overflow-hidden bg-gray-200 shadow-sm border border-gray-300">
+                            {% if cruise.cover_image %}
+                                <img src="{{ cruise.cover_image.url }}" class="w-full h-full object-cover" alt="Cover">
+                            {% else %}
+                                <div class="w-full h-full flex items-center justify-center text-gray-400 text-xs font-bold">No Img</div>
+                            {% endif %}
+                        </div>
+                    </td>
+                    <td class="p-4">
+                        <p class="font-bold text-gray-800 text-[15px]">{{ cruise.title }}</p>
+                    </td>
+                    <td class="p-4 text-center">
+                        <span class="font-black text-[#008080] text-[15px]">{{ cruise.discounted_price|default:cruise.original_price|default:"0.00" }}</span>
+                    </td>
+                    <td class="p-4 text-center">
+                        <span class="text-gray-600 font-bold bg-gray-100 px-3 py-1 rounded-full text-[11px] tracking-wider border border-gray-200">
+                            {{ cruise.nights }}N / {{ cruise.days }}D
+                        </span>
+                    </td>
+                    <td class="p-4 text-right space-x-3 pr-6 whitespace-nowrap">
+                        <a href="{% url 'edit_tour' cruise.pk %}" class="text-blue-500 hover:text-blue-700 font-bold text-[11px] uppercase tracking-wider transition-colors"><i class="fas fa-edit mr-1"></i> Edit</a>
+                        <span class="text-gray-300">|</span>
+                        <a href="{% url 'delete_tour' cruise.pk %}" class="text-red-500 hover:text-red-700 font-bold text-[11px] uppercase tracking-wider transition-colors"><i class="fas fa-trash mr-1"></i> Delete</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="p-16 text-center text-gray-500 bg-gray-50">
+                        <i class="fas fa-star text-5xl mb-4 text-gray-300 block"></i>
+                        <p class="font-bold uppercase tracking-widest text-sm text-gray-400">No AROYA cruises found.</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

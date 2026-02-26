@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact Us - Horizon Global Travels{% endblock %}
+
+{% block content %}
+<div class="relative bg-[#008080] py-16 px-6 text-center text-white mb-12">
+    <h1 class="text-4xl md:text-5xl font-black uppercase tracking-tighter">Get in Touch</h1>
+    <p class="mt-4 text-teal-50 font-medium max-w-2xl mx-auto">We're here to help you craft your perfect journey. Reach out to us 24/7.</p>
+</div>
+
+<div class="max-w-7xl mx-auto px-6 mb-24">
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-10">
+
+        <div class="lg:col-span-2 space-y-6">
+            <div class="bg-[#008080] p-8 rounded-xl text-white shadow-lg flex items-start group hover:-translate-y-1 transition-transform">
+                <i class="fas fa-map-marker-alt text-4xl mr-5 mt-1 text-yellow-400 opacity-90"></i>
+                <div>
+                    <h3 class="font-bold text-xl mb-3 border-b border-teal-600 pb-2">Horizon Global Travels (Head Office)</h3>
+                    <p class="text-teal-50 text-sm leading-relaxed">
+                        Business Center Building<br>
+                        Sheikh Zayed Road<br>
+                        Dubai, United Arab Emirates
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-[#008080] p-8 rounded-xl text-white shadow-lg flex items-start group hover:-translate-y-1 transition-transform">
+                <i class="fas fa-headset text-4xl mr-5 text-yellow-400 opacity-90 mt-1"></i>
+                <div>
+                    <h3 class="font-bold text-xl mb-1">24/7 Support</h3>
+                    <p class="text-2xl font-black text-teal-50">+971 54 354 9443</p>
+                </div>
+            </div>
+
+            <div class="bg-[#008080] p-8 rounded-xl text-white shadow-lg flex items-start group hover:-translate-y-1 transition-transform">
+                <i class="fas fa-envelope-open-text text-4xl mr-5 text-yellow-400 opacity-90 mt-1"></i>
+                <div>
+                    <h3 class="font-bold text-xl mb-1">Email Us</h3>
+                    <p class="text-lg text-teal-50 font-medium">info@horizonglobal.com</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-3">
+            <div class="bg-white p-10 rounded-2xl shadow-xl border border-gray-100 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-teal-50 rounded-bl-full -z-10 opacity-50"></div>
+                
+                <h2 class="text-3xl font-black text-gray-800 mb-8 uppercase tracking-tight">Have a Question?</h2>
+
+                <style>
+                    .contact-form p { margin-bottom: 1.5rem; }
+                    .contact-form label { display: block; font-weight: 800; color: #4b5563; margin-bottom: 0.5rem; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; }
+                    .contact-form input[type="text"],
+                    .contact-form input[type="email"],
+                    .contact-form input[type="number"],
+                    .contact-form input[type="tel"],
+                    .contact-form textarea {
+                        width: 100%;
+                        padding: 0.875rem 1rem;
+                        border: 2px solid #f3f4f6;
+                        border-radius: 0.5rem;
+                        background-color: #f9fafb;
+                        transition: all 0.3s ease;
+                        font-family: inherit;
+                    }
+                    .contact-form input:focus, .contact-form textarea:focus {
+                        outline: none;
+                        border-color: #008080;
+                        background-color: #ffffff;
+                        box-shadow: 0 0 0 4px rgba(0, 128, 128, 0.1);
+                    }
+                    .contact-form textarea { min-height: 160px; resize: vertical; }
+                </style>
+
+                <form method="POST" class="contact-form">
+                    {% csrf_token %}
+                    
+                    {{ form.as_p }}
+                    
+                    <button type="submit" class="mt-4 inline-flex items-center justify-center bg-[#008080] hover:bg-gray-900 text-white font-bold py-4 px-10 rounded-lg transition-all duration-300 uppercase tracking-widest text-sm shadow-lg hover:shadow-xl hover:-translate-y-1 w-full md:w-auto">
+                        <i class="fas fa-paper-plane mr-3"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

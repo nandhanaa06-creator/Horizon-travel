@@ -1,0 +1,52 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block dashboard_content %}
+
+<div class="mb-6 max-w-xl mx-auto">
+    <a href="{% url 'manage_tours' %}" class="inline-flex items-center text-gray-400 hover:text-[#008080] font-bold text-[11px] uppercase tracking-widest transition-colors mb-4 group">
+        <i class="fas fa-chevron-left mr-2 group-hover:-translate-x-1 transition-transform"></i> Back to Tours
+    </a>
+</div>
+
+<div class="max-w-xl mx-auto bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden relative mb-12">
+    
+    <div class="absolute top-0 left-0 w-full h-1.5 bg-red-500"></div>
+    
+    <div class="pt-10 pb-6 px-8 text-center bg-gradient-to-b from-red-50/50 to-white relative">
+        <div class="w-20 h-20 bg-red-50 text-red-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm border border-red-100">
+            <i class="fas fa-exclamation-triangle text-4xl animate-pulse"></i>
+        </div>
+        <h2 class="text-3xl font-black text-gray-900 tracking-tight uppercase">Confirm Deletion</h2>
+        <p class="text-[10px] font-black text-red-500 tracking-widest uppercase mt-2">Critical Action</p>
+    </div>
+    
+    <div class="px-8 pb-10 text-center">
+        
+        <p class="text-gray-500 font-bold uppercase tracking-wider text-xs mb-3">You are about to permanently delete:</p>
+        
+        <div class="bg-gray-50 border border-gray-200 rounded-xl p-5 inline-block w-full max-w-md mx-auto mb-8 shadow-inner">
+            <p class="text-xl font-black text-gray-800 leading-tight">{{ tour.title }}</p>
+        </div>
+        
+        <div class="bg-red-50/50 border border-red-100 p-5 rounded-xl flex items-start text-left mb-8 shadow-sm">
+            <i class="fas fa-info-circle text-red-500 mt-0.5 mr-4 text-lg"></i>
+            <p class="text-xs text-red-800 font-medium leading-relaxed">
+                <strong class="font-black uppercase tracking-wider text-[10px] block mb-1">Warning</strong> 
+                This action cannot be undone. All data associated with this tour, including its itinerary days and cover image, will be permanently removed from the database.
+            </p>
+        </div>
+        
+        <form method="POST" class="flex flex-col sm:flex-row justify-center gap-4">
+            {% csrf_token %}
+            <a href="{% url 'manage_tours' %}" class="w-full sm:w-auto px-8 py-3.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-lg transition-colors uppercase tracking-widest text-[11px] flex items-center justify-center">
+                Cancel, Keep It
+            </a>
+            <button type="submit" class="w-full sm:w-auto px-8 py-3.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5 uppercase tracking-widest text-[11px] flex items-center justify-center">
+                <i class="fas fa-trash-alt mr-2"></i> Yes, Delete Tour
+            </button>
+        </form>
+        
+    </div>
+</div>
+
+{% endblock %}

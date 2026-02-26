@@ -1,0 +1,315 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Horizon Global Travels{% endblock %}
+
+{% block content %}
+{% if hero_slides %}
+<div class="relative w-[100vw] ml-[calc(50%-50vw)] h-[80vh] min-h-[500px] overflow-hidden group -mt-8" id="hero-carousel">
+    
+    {% for slide in hero_slides %}
+    <div class="carousel-slide absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out {% if forloop.first %}opacity-100 z-10{% else %}opacity-0 z-0{% endif %}" data-index="{{ forloop.counter0 }}">
+        
+        {% if slide.image %}
+            <img src="{{ slide.image.url }}" class="absolute inset-0 w-full h-full object-cover" alt="{{ slide.title }}">
+        {% endif %}
+        
+        <div class="absolute inset-0 bg-black bg-opacity-20" style="background-image: radial-gradient(rgba(0,0,0,0.4) 1px, transparent 0); background-size: 3px 3px;"></div>
+        
+        <div class="relative z-20 flex flex-col items-center justify-center h-full text-center px-4 max-w-5xl mx-auto mt-4">
+            <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-4 uppercase tracking-tight drop-shadow-lg">
+                {{ slide.title }}
+            </h1>
+            <p class="text-lg md:text-2xl text-gray-100 mb-8 font-medium drop-shadow-md">
+                {{ slide.subtitle }}
+            </p>
+            
+            <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6">
+                <a href="{{ slide.button_link }}" class="bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-bold py-3 px-8 rounded-full transition duration-300 shadow-lg text-sm uppercase tracking-wider">
+                    {{ slide.button_text }}
+                </a>
+                
+                {% if slide.button2_text %}
+                <a href="{{ slide.button2_link }}" class="border-2 border-white text-white hover:bg-white hover:text-gray-900 font-bold py-3 px-8 rounded-full transition duration-300 shadow-lg text-sm uppercase tracking-wider backdrop-blur-sm">
+                    {{ slide.button2_text }}
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+    <div class="absolute left-8 md:left-16 top-1/2 transform -translate-y-1/2 flex flex-col items-center z-30 h-64 justify-between hidden md:flex">
+        <span class="text-white font-medium text-lg drop-shadow">01</span>
+        <div class="w-px h-full bg-white bg-opacity-40 my-4 relative">
+            <button id="prev-btn" class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-black text-white rounded-full w-10 h-10 flex items-center justify-center hover:bg-yellow-500 hover:text-black transition focus:outline-none shadow-lg">
+                <i class="fas fa-chevron-left text-sm -ml-1"></i>
+            </button>
+        </div>
+        <span class="text-white font-medium text-lg drop-shadow">0{{ hero_slides|length }}</span>
+    </div>
+
+    <button id="next-btn" class="absolute right-8 md:right-16 top-1/2 transform -translate-y-1/2 bg-black text-white rounded-full w-10 h-10 flex items-center justify-center hover:bg-yellow-500 hover:text-black transition z-30 hidden md:flex focus:outline-none shadow-lg">
+        <i class="fas fa-chevron-right text-sm -mr-1"></i>
+    </button>
+    
+    <a href="/tours/" class="absolute right-0 top-1/2 transform -translate-y-1/2 z-40 hidden xl:block">
+        <div class="bg-yellow-500 hover:bg-yellow-400 text-white font-bold text-sm tracking-widest py-8 px-3 rounded-l-md transition duration-300 shadow-lg" style="writing-mode: vertical-rl; transform: rotate(180deg);">
+            GET YOUR SPECIAL PACKAGE
+        </div>
+    </a>
+</div>
+{% endif %}
+
+<<section class="bg-gray-50 py-12 border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-8">
+            <h2 class="text-3xl font-black text-gray-800 uppercase tracking-tight">What We Offer</h2>
+            <p class="text-gray-500 font-medium mt-2 text-sm">Everything you need for the perfect journey, all in one place.</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4">
+            <a href="{% url 'contact' %}" class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md border border-gray-100 flex flex-col items-center text-center group transition-all hover:-translate-y-1 hover:border-[#008080]">
+                <i class="fas fa-ticket-alt text-3xl text-[#008080] mb-3 group-hover:scale-110 transition-transform"></i>
+                <span class="text-xs font-bold text-gray-700 uppercase">Air Ticketing</span>
+            </a>
+            
+            <a href="{% url 'visa_list' %}" class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md border border-gray-100 flex flex-col items-center text-center group transition-all hover:-translate-y-1 hover:border-[#008080]">
+                <i class="fas fa-id-card text-3xl text-[#008080] mb-3 group-hover:scale-110 transition-transform"></i>
+                <span class="text-xs font-bold text-gray-700 uppercase">UAE Visa</span>
+            </a>
+            
+            <a href="{% url 'visa_list' %}" class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md border border-gray-100 flex flex-col items-center text-center group transition-all hover:-translate-y-1 hover:border-[#008080]">
+                <i class="fas fa-passport text-3xl text-[#008080] mb-3 group-hover:scale-110 transition-transform"></i>
+                <span class="text-xs font-bold text-gray-700 uppercase">Global Visa</span>
+            </a>
+            
+            <a href="/tours/" class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md border border-gray-100 flex flex-col items-center text-center group transition-all hover:-translate-y-1 hover:border-[#008080]">
+                <i class="fas fa-umbrella-beach text-3xl text-[#008080] mb-3 group-hover:scale-110 transition-transform"></i>
+                <span class="text-xs font-bold text-gray-700 uppercase">Holidays</span>
+            </a>
+            
+            <a href="{% url 'activity_list' %}" class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md border border-gray-100 flex flex-col items-center text-center group transition-all hover:-translate-y-1 hover:border-[#008080]">
+                <i class="fas fa-camera-retro text-3xl text-[#008080] mb-3 group-hover:scale-110 transition-transform"></i>
+                <span class="text-xs font-bold text-gray-700 uppercase">Activities</span>
+            </a>
+            
+            <a href="{% url 'staycations' %}"class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md border border-gray-100 flex flex-col items-center text-center group transition-all hover:-translate-y-1 hover:border-[#008080]">
+                <i class="fas fa-hotel text-3xl text-[#008080] mb-3 group-hover:scale-110 transition-transform"></i>
+                <span class="text-xs font-bold text-gray-700 uppercase">Hotels</span>
+            </a>
+            
+            <a href="{% url 'special_tours_by_category' 'umrah-packages' %}" class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md border border-gray-100 flex flex-col items-center text-center group transition-all hover:-translate-y-1 hover:border-[#008080]">
+                <i class="fas fa-kaaba text-3xl text-[#008080] mb-3 group-hover:scale-110 transition-transform"></i>
+                <span class="text-xs font-bold text-gray-700 uppercase">Umrah</span>
+            </a>
+            
+            <a href="{% url 'contact' %}" class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md border border-gray-100 flex flex-col items-center text-center group transition-all hover:-translate-y-1 hover:border-[#008080]">
+                <i class="fas fa-file-signature text-3xl text-[#008080] mb-3 group-hover:scale-110 transition-transform"></i>
+                <span class="text-xs font-bold text-gray-700 uppercase">Attestation</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<div class="max-w-7xl mx-auto px-4 py-16">
+    <h2 class="text-3xl font-bold text-gray-800 mb-8">Featured Tours</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {% for tour in featured_tours %}
+        <div class="bg-white border border-gray-100 shadow-md hover:shadow-2xl transition-all duration-300 relative group rounded-sm overflow-hidden flex flex-col h-full">
+            <div class="absolute top-3 left-0 z-20 space-y-1">
+                <div class="bg-[#008080]/90 text-white text-[11px] font-bold px-3 py-1 flex items-center uppercase">
+                    <i class="fas fa-map-marker-alt mr-2 text-yellow-400"></i> {{ tour.destination.name }}
+                </div>
+                <div class="bg-yellow-500 text-gray-900 text-[11px] font-extrabold px-3 py-1 flex items-center uppercase">
+                    <i class="far fa-clock mr-2"></i> {{ tour.nights }} NIGHT & {{ tour.days }} DAYS
+                </div>
+            </div>
+            <div class="relative h-56 overflow-hidden">
+                {% if tour.cover_image %}
+                    <img src="{{ tour.cover_image.url }}" alt="{{ tour.title }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                {% else %}
+                    <div class="w-full h-full bg-gray-200 flex items-center justify-center text-gray-400">No Image</div>
+                {% endif %}
+            </div>
+            <div class="p-5 flex-grow border-b border-gray-50">
+                <h3 class="text-[17px] font-extrabold text-gray-900 mb-3 group-hover:text-[#008080] transition-colors leading-tight">
+                    {{ tour.title }}
+                </h3>
+                <div class="flex items-center space-x-4 text-[11px] text-gray-500 font-bold uppercase tracking-wider">
+                    <span class="flex items-center"><i class="fas fa-hotel mr-1 text-[#008080]"></i> Hotel</span>
+                    <span class="flex items-center"><i class="fas fa-binoculars mr-1 text-[#008080]"></i> Sightseeing</span>
+                    <span class="flex items-center"><i class="fas fa-user-tie mr-1 text-[#008080]"></i> Guide</span>
+                </div>
+            </div>
+            <div class="p-5 flex justify-between items-end bg-gray-50/50">
+                <div>
+                    <p class="text-[10px] text-gray-400 font-bold uppercase tracking-tighter leading-none mb-1">Starting from</p>
+                    <div class="flex flex-col">
+                        {% if tour.discounted_price %}
+                            <span class="text-[12px] text-gray-400 line-through">AED {{ tour.original_price }}</span>
+                            <span class="text-[18px] font-black text-[#008080] leading-none">AED {{ tour.discounted_price }}</span>
+                        {% else %}
+                            <span class="text-[18px] font-black text-[#008080] leading-none">AED {{ tour.original_price }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <a href="{% url 'tour_detail' tour.pk %}" class="bg-[#008080] hover:bg-[#006666] text-white text-[12px] font-bold px-5 py-2.5 rounded-sm shadow-md transition-all active:scale-95 uppercase">
+                    Book Now
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 pb-16 relative">
+    <div class="mb-10">
+        <h2 class="text-4xl font-extrabold text-gray-800 mb-4">Visa Assistance</h2>
+        <div class="w-20 h-1 bg-[#008080] mb-6"></div>
+        <p class="text-gray-600 max-w-lg leading-relaxed">
+            At Horizon Global Travels, we specialize in providing global visa assistance to over 60 countries.
+        </p>
+    </div>
+
+    <style>
+        .hide-scroll::-webkit-scrollbar { display: none; }
+        .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+
+    <div class="relative group">
+        <div id="visa-slider" class="flex overflow-x-auto gap-8 scroll-smooth py-4 hide-scroll">
+            {% for visa in visa_countries %}
+            <div class="min-w-[200px] md:min-w-[240px] flex-none text-center snap-start">
+                <div class="mb-6 relative inline-block transition-transform duration-300 hover:scale-105">
+                    {% if visa.flag_image %}
+                        <img src="{{ visa.flag_image.url }}" alt="{{ visa.name }}" class="w-32 h-32 md:w-40 md:h-40 mx-auto object-contain">                    
+                    {% else %}
+                        <div class="w-32 h-32 md:w-40 md:h-40 mx-auto bg-gray-200 rounded-full flex items-center justify-center text-gray-500 font-bold">No Image</div>
+                    {% endif %}
+                </div>
+                <h3 class="text-lg font-bold text-gray-800 uppercase mb-4">{{ visa.name }}</h3>
+                <a href="{% url 'visa_detail' visa.pk %}"class="inline-block bg-[#008080] hover:bg-[#006666] text-white font-bold py-2 px-8 rounded-sm text-sm transition shadow-md uppercase">
+                    Apply Now
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<section class="bg-[#008080] py-16 text-white border-t-4 border-yellow-500 mt-10">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 text-center divide-y md:divide-y-0 md:divide-x divide-teal-600">
+            <div class="pt-6 md:pt-0">
+                <i class="fas fa-users text-4xl text-teal-200 mb-4"></i>
+                <h4 class="text-5xl font-black mb-2">10M+</h4>
+                <p class="text-sm font-bold uppercase tracking-widest text-teal-100">Satisfied Customers</p>
+            </div>
+            <div class="pt-6 md:pt-0">
+                <i class="fas fa-globe-americas text-4xl text-teal-200 mb-4"></i>
+                <h4 class="text-5xl font-black mb-2">1000+</h4>
+                <p class="text-sm font-bold uppercase tracking-widest text-teal-100">Group Trips</p>
+            </div>
+            <div class="pt-6 md:pt-0">
+                <i class="fas fa-user-tie text-4xl text-teal-200 mb-4"></i>
+                <h4 class="text-5xl font-black mb-2">350+</h4>
+                <p class="text-sm font-bold uppercase tracking-widest text-teal-100">Experienced Staff</p>
+            </div>
+            <div class="pt-6 md:pt-0">
+                <div class="flex justify-center space-x-1 mb-4 text-teal-200 text-3xl">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <h4 class="text-5xl font-black mb-2">4.8</h4>
+                <p class="text-sm font-bold uppercase tracking-widest text-teal-100">Excellent Ratings</p>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="bg-gray-100 py-12 border-t border-gray-200 mt-12">
+    <div class="max-w-7xl mx-auto px-6 lg:flex lg:items-center lg:justify-between">
+        
+        <div class="lg:w-1/2 mb-8 lg:mb-0 pr-8">
+            <h2 class="text-3xl font-black text-gray-800 uppercase tracking-tight mb-2">
+                Need Help Planning?
+            </h2>
+            <p class="text-gray-600 font-medium">
+                Leave your number and our travel experts will call you back within 30 minutes to craft your perfect itinerary.
+            </p>
+        </div>
+        
+        <div class="lg:w-1/2">
+            <form action="{% url 'contact' %}" method="POST" class="flex flex-col sm:flex-row gap-3">
+                {% csrf_token %}
+                
+                <input type="text" name="name" placeholder="Your Name" required
+                    class="px-4 py-3 rounded-md border border-gray-300 focus:outline-none focus:border-[#008080] focus:ring-1 focus:ring-[#008080] flex-1">
+                
+                <input type="tel" name="phone" placeholder="Phone Number" required
+                    class="px-4 py-3 rounded-md border border-gray-300 focus:outline-none focus:border-[#008080] focus:ring-1 focus:ring-[#008080] flex-1">
+                
+                <input type="hidden" name="email" value="callback@requested.com">
+                <input type="hidden" name="message" value="URGENT: Please call me back at the provided number.">
+                
+                <button type="submit" class="bg-[#008080] hover:bg-gray-900 text-white font-bold py-3 px-8 rounded-md transition duration-300 uppercase text-sm tracking-widest whitespace-nowrap shadow-md hover:-translate-y-1">
+                    Call Me
+                </button>
+            </form>
+        </div>
+        
+    </div>
+</section>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // --- Hero Carousel Logic ---
+        const slides = document.querySelectorAll('.carousel-slide');
+        if (slides.length > 0) {
+            let currentIndex = 0;
+            const totalSlides = slides.length;
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+
+            function showSlide(index) {
+                slides.forEach((slide, i) => {
+                    if (i === index) {
+                        slide.classList.replace('opacity-0', 'opacity-100');
+                        slide.classList.replace('z-0', 'z-10');
+                    } else {
+                        slide.classList.replace('opacity-100', 'opacity-0');
+                        slide.classList.replace('z-10', 'z-0');
+                    }
+                });
+            }
+
+            function nextSlide() { currentIndex = (currentIndex + 1) % totalSlides; showSlide(currentIndex); }
+            function prevSlide() { currentIndex = (currentIndex - 1 + totalSlides) % totalSlides; showSlide(currentIndex); }
+
+            let slideInterval = setInterval(nextSlide, 5000);
+
+            if(nextBtn) nextBtn.addEventListener('click', () => { nextSlide(); clearInterval(slideInterval); slideInterval = setInterval(nextSlide, 5000); });
+            if(prevBtn) prevBtn.addEventListener('click', () => { prevSlide(); clearInterval(slideInterval); slideInterval = setInterval(nextSlide, 5000); });
+        }
+
+        // --- Visa Slider Auto-Scroll Logic ---
+        const visaSlider = document.getElementById('visa-slider');
+        if (visaSlider) {
+            let scrollAmount = 0;
+            const step = 250; 
+            
+            function autoScrollVisa() {
+                if (scrollAmount >= visaSlider.scrollWidth - visaSlider.clientWidth) {
+                    scrollAmount = 0;
+                    visaSlider.scrollTo({ left: 0, behavior: 'smooth' });
+                } else {
+                    scrollAmount += step;
+                    visaSlider.scrollBy({ left: step, behavior: 'smooth' });
+                }
+            }
+            setInterval(autoScrollVisa, 3500);
+        }
+    });
+</script>
+{% endblock %}

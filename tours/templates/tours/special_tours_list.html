@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Special Tours & Exclusive Packages - Horizon Global Travels{% endblock %}
+
+{% block content %}
+<div class="relative bg-[#006666] text-white py-20 px-6">
+    <div class="absolute inset-0 bg-cover bg-center opacity-20 mix-blend-overlay" style="background-image: url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=2021&auto=format&fit=crop');"></div>
+    <div class="relative z-10 max-w-7xl mx-auto text-center">
+        <h1 class="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-4">Special Tours</h1>
+        <p class="text-lg text-teal-100 max-w-2xl mx-auto">Curated experiences and exclusive packages designed for unforgettable memories.</p>
+    </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-6 py-16">
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {% for tour in tours %}
+        <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition duration-500 group overflow-hidden border border-gray-100 flex flex-col">
+            
+            <div class="relative h-64 overflow-hidden">
+                <div class="absolute top-4 left-4 z-10 bg-[#008080] text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
+                    <i class="fas fa-map-marker-alt mr-1"></i> {{ tour.location }}
+                </div>
+                {% if tour.cover_image %}
+                <img src="{{ tour.cover_image.url }}" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                {% else %}
+                <img src="https://via.placeholder.com/400x300?text=No+Image" class="w-full h-full object-cover">
+                {% endif %}
+            </div>
+            
+            <div class="p-6 flex-grow flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center text-sm text-gray-500 mb-3 space-x-4">
+                         <span class="flex items-center"><i class="far fa-clock text-[#008080] mr-2"></i> {{ tour.duration }}</span>
+                    </div>
+                    <h3 class="text-2xl font-extrabold text-gray-900 mb-3 leading-tight group-hover:text-[#008080] transition">{{ tour.title }}</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed line-clamp-2">{{ tour.short_description }}</p>
+                </div>
+
+                <div class="mt-6 pt-6 border-t border-gray-100 flex items-center justify-between">
+                    <div>
+                        <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Starting From</p>
+                        <p class="text-3xl font-black text-[#008080] flex items-baseline">
+                            <span class="text-lg mr-1">$</span>{{ tour.price }}
+                        </p>
+                    </div>
+                    <a href="{% url 'special_tour_detail' tour.slug %}" class="bg-[#008080] hover:bg-black text-white px-6 py-3 rounded-lg font-bold text-sm transition uppercase tracking-widest shadow-md hover:shadow-lg flex items-center">
+                        View Details <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-span-full py-20 text-center bg-gray-50 rounded-xl border-2 border-dashed border-gray-200">
+            <i class="fas fa-plane-departure text-5xl text-gray-200 mb-6"></i>
+            <h3 class="text-xl font-bold text-gray-700 mb-2">No Special Tours Yet</h3>
+            <p class="text-gray-500">Check back soon for exclusive packages!</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

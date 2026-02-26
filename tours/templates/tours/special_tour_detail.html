@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="relative h-[500px]">
+    <img src="{{ tour.cover_image.url }}" class="w-full h-full object-cover">
+    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent flex items-end pb-12">
+        <div class="max-w-7xl mx-auto px-6 w-full text-white">
+            <span class="bg-[#008080] text-white text-xs font-bold uppercase tracking-widest px-3 py-1 rounded mb-4 inline-block">
+                {{ tour.category.name|default:"Special Tour" }}
+            </span>
+            <h1 class="text-4xl md:text-5xl font-black uppercase mb-4 shadow-sm">{{ tour.title }}</h1>
+            <div class="flex flex-wrap items-center text-lg font-medium space-x-6">
+                <p><i class="fas fa-map-marker-alt text-[#008080] mr-2"></i>{{ tour.location }}</p>
+                <p><i class="fas fa-clock text-[#008080] mr-2"></i>{{ tour.duration }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-3 gap-12">
+    
+    <div class="lg:col-span-2 space-y-12">
+        
+        {% if tour.overview %}
+        <section>
+            <h3 class="text-2xl font-black text-gray-800 mb-4 uppercase flex items-center">
+                <i class="fas fa-info-circle text-[#008080] mr-3"></i> Overview
+            </h3>
+            <p class="text-gray-600 leading-relaxed text-justify">{{ tour.overview|linebreaksbr }}</p>
+        </section>
+        {% endif %}
+
+        {% if tour.flight_details %}
+        <section class="bg-blue-50 border border-blue-100 p-6 rounded-2xl flex items-start">
+            <div class="bg-blue-100 p-3 rounded-full mr-5">
+                <i class="fas fa-plane-departure text-blue-600 text-xl"></i>
+            </div>
+            <div>
+                <h4 class="text-lg font-black text-gray-800 uppercase mb-1">Flight Details</h4>
+                <p class="text-gray-600 text-sm leading-relaxed">{{ tour.flight_details|linebreaksbr }}</p>
+            </div>
+        </section>
+        {% endif %}
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {% if tour.includes %}
+            <section class="bg-white border border-gray-100 shadow-sm p-6 rounded-2xl">
+                <h4 class="text-lg font-black text-gray-800 uppercase mb-4 border-b pb-2">
+                    <i class="fas fa-check-circle text-green-500 mr-2"></i> Package Includes
+                </h4>
+                <div class="text-gray-600 text-sm leading-loose">
+                    {{ tour.includes|linebreaksbr }}
+                </div>
+            </section>
+            {% endif %}
+
+            {% if tour.documents %}
+            <section class="bg-white border border-gray-100 shadow-sm p-6 rounded-2xl">
+                <h4 class="text-lg font-black text-gray-800 uppercase mb-4 border-b pb-2">
+                    <i class="fas fa-folder-open text-amber-500 mr-2"></i> Required Documents
+                </h4>
+                <div class="text-gray-600 text-sm leading-loose">
+                    {{ tour.documents|linebreaksbr }}
+                </div>
+            </section>
+            {% endif %}
+        </div>
+
+        <section class="bg-gray-50 p-8 rounded-2xl border-l-8 border-[#008080]">
+            <h3 class="text-2xl font-black text-gray-800 mb-6 uppercase flex items-center">
+                <i class="fas fa-map-signs text-[#008080] mr-3"></i> Itinerary
+            </h3>
+            <div class="space-y-4">
+                {% for day in tour.itinerary_list %}
+                    <div class="flex bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                        <span class="font-black text-[#008080] mr-4 whitespace-nowrap pt-0.5">STEP {{ forloop.counter }}</span>
+                        <p class="text-gray-700 text-sm leading-relaxed">{{ day }}</p>
+                    </div>
+                {% empty %}
+                    <p class="text-gray-500">No itinerary details provided.</p>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+
+    <div class="lg:col-span-1">
+        <div class="sticky top-28 bg-white shadow-2xl rounded-3xl p-8 border border-gray-100">
+            <p class="text-gray-500 font-bold uppercase text-xs tracking-widest mb-1">Starting From</p>
+            <h4 class="text-4xl font-black text-[#008080] mb-6">AED {{ tour.price }}</h4>
+            
+            <div class="mb-8">
+                <h5 class="font-bold text-sm uppercase mb-4 border-b pb-2 text-gray-800">Package Tiers</h5>
+                <ul class="space-y-3">
+                    {% for package in tour.packages_list %}
+                        <li class="flex items-start text-sm font-medium text-gray-600 bg-gray-50 p-3 rounded-lg border border-gray-100">
+                            <i class="fas fa-tag text-[#008080] mt-1 mr-3 text-xs"></i>
+                            <span>{{ package }}</span>
+                        </li>
+                    {% empty %}
+                        <li class="text-sm text-gray-500">Contact us for pricing details.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            
+            <a href="https://wa.me/971543549443?text=Hi,%20I%20am%20interested%20in%20the%20{{ tour.title }}%20package." target="_blank" class="block w-full bg-[#25D366] text-white text-center py-4 rounded-xl font-bold hover:bg-green-600 transition shadow-lg hover:-translate-y-1">
+                <i class="fab fa-whatsapp mr-2 text-xl align-middle"></i> Book via WhatsApp
+            </a>
+
+            <div class="mt-6 text-center">
+                <p class="text-[10px] text-gray-400 uppercase font-bold tracking-widest flex items-center justify-center">
+                    <i class="fas fa-headset mr-2"></i> 24/7 Customer Support
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

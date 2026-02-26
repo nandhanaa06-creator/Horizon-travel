@@ -1,0 +1,129 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block dashboard_content %}
+
+<div class="mb-6">
+    <a href="{% url 'dashboard_home' %}" class="inline-flex items-center text-gray-400 hover:text-[#008080] font-bold text-[11px] uppercase tracking-widest transition-colors mb-4 group">
+        <i class="fas fa-chevron-left mr-2 group-hover:-translate-x-1 transition-transform"></i> Back to Dashboard
+    </a>
+    
+    <div class="flex justify-between items-center px-2">
+        <h2 class="text-xl font-black text-gray-800 flex items-center uppercase tracking-tight">
+            <i class="fas fa-edit text-[#008080] mr-3"></i> Manage About Us Content
+        </h2>
+    </div>
+</div>
+
+<div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden max-w-5xl mb-10">
+    <div class="p-6 border-b border-gray-50 bg-gray-50/50 flex items-center justify-between">
+        <p class="text-xs text-gray-500 font-bold uppercase tracking-widest">
+            <i class="fas fa-info-circle text-[#008080] mr-1"></i> Instantly update the public About page
+        </p>
+    </div>
+
+    <div class="p-8">
+        
+        <style>
+            .about-form input[type="text"],
+            .about-form input[type="url"],
+            .about-form textarea {
+                width: 100%;
+                padding: 0.875rem 1rem;
+                border: 1px solid #e5e7eb;
+                border-radius: 0.5rem;
+                background-color: #f9fafb;
+                transition: all 0.3s ease;
+                font-family: inherit;
+                font-size: 0.875rem;
+            }
+            .about-form input:focus, 
+            .about-form textarea:focus {
+                outline: none;
+                border-color: #008080;
+                background-color: #ffffff;
+                box-shadow: 0 0 0 3px rgba(0, 128, 128, 0.1);
+            }
+            .about-form label {
+                display: block;
+                font-weight: 800;
+                color: #6b7280;
+                margin-bottom: 0.5rem;
+                text-transform: uppercase;
+                font-size: 0.65rem;
+                letter-spacing: 0.1em;
+            }
+        </style>
+
+        <form method="POST" enctype="multipart/form-data" class="space-y-8 about-form">
+            {% csrf_token %}
+            
+            <div class="bg-gray-50/30 p-6 rounded-lg border border-gray-100">
+                <h3 class="font-black text-gray-800 border-b border-gray-200 pb-3 uppercase tracking-widest text-sm mb-6 flex items-center">
+                    <span class="bg-[#008080] text-white w-6 h-6 rounded-full flex items-center justify-center text-[10px] mr-3">1</span> The Story
+                </h3>
+                <div class="space-y-5">
+                    <div><label>Main Heading</label>{{ form.main_heading }}</div>
+                    <div><label>Paragraph 1</label>{{ form.intro_paragraph_1 }}</div>
+                    <div><label>Paragraph 2</label>{{ form.intro_paragraph_2 }}</div>
+                    <div><label>Paragraph 3</label>{{ form.intro_paragraph_3 }}</div>
+                </div>
+            </div>
+
+            <div class="bg-gray-50/30 p-6 rounded-lg border border-gray-100">
+                <h3 class="font-black text-gray-800 border-b border-gray-200 pb-3 uppercase tracking-widest text-sm mb-6 flex items-center">
+                    <span class="bg-[#008080] text-white w-6 h-6 rounded-full flex items-center justify-center text-[10px] mr-3">2</span> What We Stand For
+                </h3>
+                <div class="space-y-5">
+                    <div><label>Intro Text</label>{{ form.stand_for_intro }}</div>
+                    <div><label>Vision</label>{{ form.vision_text }}</div>
+                    <div><label>Mission</label>{{ form.mission_text }}</div>
+                </div>
+            </div>
+
+            <div class="bg-gray-50/30 p-6 rounded-lg border border-gray-100">
+                <h3 class="font-black text-gray-800 border-b border-gray-200 pb-3 uppercase tracking-widest text-sm mb-6 flex items-center">
+                    <span class="bg-[#008080] text-white w-6 h-6 rounded-full flex items-center justify-center text-[10px] mr-3">3</span> Bullet Point Lists <span class="text-gray-400 font-medium ml-2 normal-case tracking-normal">(One per line)</span>
+                </h3>
+                <div class="space-y-5">
+                    <div><label>Operating Principles</label>{{ form.operating_principles }}</div>
+                    <div><label>What We Do</label>{{ form.what_we_do }}</div>
+                    <div><label>Proof of Impact</label>{{ form.proof_of_impact }}</div>
+                </div>
+            </div>
+
+            <div class="bg-gray-50/30 p-6 rounded-lg border border-gray-100">
+                <h3 class="font-black text-gray-800 border-b border-gray-200 pb-3 uppercase tracking-widest text-sm mb-6 flex items-center">
+                    <span class="bg-[#008080] text-white w-6 h-6 rounded-full flex items-center justify-center text-[10px] mr-3">4</span> Leadership
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+                    <div><label>Founder Name</label>{{ form.founder_name }}</div>
+                    <div><label>Founder Title</label>{{ form.founder_title }}</div>
+                </div>
+                <div class="space-y-5">
+                    <div><label>Founder Story Part 1</label>{{ form.founder_story_1 }}</div>
+                    <div><label>Founder Story Part 2</label>{{ form.founder_story_2 }}</div>
+                </div>
+            </div>
+
+            <div class="bg-gray-50/30 p-6 rounded-lg border border-gray-100">
+                <h3 class="font-black text-gray-800 border-b border-gray-200 pb-3 uppercase tracking-widest text-sm mb-6 flex items-center">
+                    <span class="bg-[#008080] text-white w-6 h-6 rounded-full flex items-center justify-center text-[10px] mr-3">5</span> Portfolio & Belief
+                </h3>
+                <div class="space-y-5">
+                    <div><label>Portfolio Intro</label>{{ form.portfolio_intro }}</div>
+                    <div><label>Portfolio Points</label>{{ form.portfolio_points }}</div>
+                    <div><label>Founder's Quote</label>{{ form.founders_belief_quote }}</div>
+                    <div><label>Final Bold Highlight</label>{{ form.founders_belief_highlight }}</div>
+                </div>
+            </div>
+
+            <div class="flex justify-end pt-4 border-t border-gray-100">
+                <button type="submit" class="bg-[#008080] hover:bg-gray-900 text-white px-8 py-3.5 rounded-lg font-bold uppercase tracking-widest transition-all shadow-md hover:shadow-xl hover:-translate-y-0.5 flex items-center text-sm">
+                    <i class="fas fa-save mr-2"></i> Save Changes
+                </button>
+            </div>
+            
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,128 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block dashboard_content %}
+
+<div class="mb-6 max-w-4xl mx-auto">
+    <a href="{% url 'dashboard_home' %}" class="inline-flex items-center text-gray-400 hover:text-[#008080] font-bold text-[11px] uppercase tracking-widest transition-colors mb-4 group">
+        <i class="fas fa-chevron-left mr-2 group-hover:-translate-x-1 transition-transform"></i> Back to Dashboard
+    </a>
+    
+    <div class="flex justify-between items-center px-2">
+        <h2 class="text-xl font-black text-gray-800 flex items-center uppercase tracking-tight">
+            <i class="fas fa-ship text-[#008080] mr-3"></i> {{ title }}
+        </h2>
+        
+        <a href="{% url 'manage_cruises' %}" class="bg-gray-100 hover:bg-gray-200 text-gray-600 font-bold py-2 px-4 rounded text-[11px] uppercase tracking-widest transition-colors flex items-center">
+            <i class="fas fa-list mr-2"></i> Back to Cruises
+        </a>
+    </div>
+</div>
+
+<div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden max-w-4xl mx-auto mb-10">
+    <div class="p-6 border-b border-gray-50 bg-gray-50/50 flex items-center justify-between">
+        <p class="text-xs text-gray-500 font-bold uppercase tracking-widest">
+            <i class="fas fa-info-circle text-[#008080] mr-1"></i> Fill out the cruise details below
+        </p>
+    </div>
+
+    <div class="p-8">
+        
+        <style>
+            .cruise-form input[type="text"],
+            .cruise-form input[type="number"],
+            .cruise-form input[type="url"],
+            .cruise-form input[type="file"],
+            .cruise-form select,
+            .cruise-form textarea {
+                width: 100%;
+                padding: 0.875rem 1rem;
+                border: 1px solid #e5e7eb;
+                border-radius: 0.5rem;
+                background-color: #f9fafb;
+                transition: all 0.3s ease;
+                font-family: inherit;
+                font-size: 0.875rem;
+                color: #374151;
+            }
+            .cruise-form input:focus, 
+            .cruise-form select:focus, 
+            .cruise-form textarea:focus {
+                outline: none;
+                border-color: #008080;
+                background-color: #ffffff;
+                box-shadow: 0 0 0 3px rgba(0, 128, 128, 0.1);
+            }
+            .cruise-form input[type="checkbox"] {
+                width: 1.25rem;
+                height: 1.25rem;
+                color: #008080;
+                border-radius: 0.25rem;
+                border: 1px solid #e5e7eb;
+                cursor: pointer;
+            }
+        </style>
+
+        <form method="POST" enctype="multipart/form-data" class="cruise-form space-y-8">
+            {% csrf_token %}
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="text-[10px] font-bold uppercase text-gray-500 tracking-widest block mb-2">Cruise Title</label>
+                    {{ form.title }}
+                </div>
+                <div>
+                    <label class="text-[10px] font-bold uppercase text-gray-500 tracking-widest block mb-2">Destination</label>
+                    {{ form.destination }}
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="text-[10px] font-bold uppercase text-gray-500 tracking-widest block mb-2">Nights</label>
+                    {{ form.nights }}
+                </div>
+                <div>
+                    <label class="text-[10px] font-bold uppercase text-gray-500 tracking-widest block mb-2">Days</label>
+                    {{ form.days }}
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="text-[10px] font-bold uppercase text-gray-500 tracking-widest block mb-2">Original Price (AED)</label>
+                    {{ form.original_price }}
+                </div>
+                <div>
+                    <label class="text-[10px] font-bold uppercase text-gray-500 tracking-widest block mb-2">Discounted Price (AED)</label>
+                    {{ form.discounted_price }}
+                </div>
+            </div>
+
+            <div>
+                <label class="text-[10px] font-bold uppercase text-gray-500 tracking-widest block mb-2">Cover Image</label>
+                {{ form.cover_image }}
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-teal-50/50 p-6 rounded-lg border border-teal-100 mt-4">
+                <div class="flex items-center group cursor-pointer">
+                    {{ form.is_featured }}
+                    <label class="ml-3 text-sm font-bold text-gray-800 cursor-pointer group-hover:text-[#008080] transition-colors">Feature this cruise on Homepage</label>
+                </div>
+                <div class="flex items-center group cursor-pointer">
+                    {{ form.is_sold_out }}
+                    <label class="ml-3 text-sm font-black text-red-500 tracking-wide uppercase cursor-pointer group-hover:text-red-700 transition-colors">Mark as Sold Out</label>
+                </div>
+            </div>
+
+            <div class="flex justify-end space-x-4 pt-6 border-t border-gray-100 mt-8">
+                <a href="{% url 'manage_cruises' %}" class="px-6 py-3.5 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg font-bold transition-colors uppercase tracking-widest text-sm flex items-center">
+                    Cancel
+                </a>
+                <button type="submit" class="bg-[#008080] hover:bg-gray-900 text-white px-8 py-3.5 rounded-lg font-bold uppercase tracking-widest transition-all shadow-md hover:shadow-xl hover:-translate-y-0.5 flex items-center text-sm">
+                    <i class="fas fa-save mr-2"></i> Save Cruise
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
